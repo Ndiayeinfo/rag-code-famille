@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      EMBEDDING_MODEL: intfloat/multilingual-e5-large
+      HF_HOME: /app/data/huggingface
+      FORCE_REINGEST: "0"
+    volumes:
+      - ./data/processed:/app/data/processed
+      - chroma_data:/app/data/chroma
+      - hf_cache:/app/data/huggingface
+      - ./CODE-DE-LA-FAMILLE.pdf:/app/CODE-DE-LA-FAMILLE.pdf:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 1200s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: rag-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  hf_cache:

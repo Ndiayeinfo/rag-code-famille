@@ -1,0 +1,94 @@
+.pdf-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #525659;
+}
+
+.pdf-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  background: var(--primary);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.pdf-panel__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-panel__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.pdf-panel__nav button {
+  padding: 0.35rem 0.65rem;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pdf-panel__nav button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.pdf-panel__nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pdf-panel__page-info {
+  font-size: 0.8rem;
+  min-width: 5rem;
+  text-align: center;
+}
+
+.pdf-panel__content {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.pdf-panel__content .react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pdf-panel__content .react-pdf__Page {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.5rem;
+}
+
+.pdf-panel__content .react-pdf__Page canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+.pdf-panel__status {
+  color: #ccc;
+  font-size: 0.9rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.pdf-panel__status--error {
+  color: #ffb4b4;
+}

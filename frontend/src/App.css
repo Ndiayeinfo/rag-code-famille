@@ -1,0 +1,96 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--primary);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.app-header__brand h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-header__brand p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.app-header__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.875rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+}
+
+.app-body--with-pdf .chat-panel {
+  width: 52%;
+  border-right: 1px solid var(--border);
+}
+
+.app-body--with-pdf .pdf-panel {
+  width: 48%;
+}
+
+@media (max-width: 900px) {
+  .app-body--with-pdf {
+    position: relative;
+  }
+
+  .app-body--with-pdf .chat-panel {
+    width: 100%;
+    border-right: none;
+  }
+
+  .app-body--with-pdf .pdf-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    z-index: 10;
+  }
+}

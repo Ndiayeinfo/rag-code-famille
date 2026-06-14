@@ -1,0 +1,45 @@
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets et configuration locale (NE JAMAIS committer)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Données générées / index vectoriel (reconstruisibles via ingest)
+data/processed/
+data/chroma/
+data/huggingface/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Logs et OS
+*.log
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE / éditeur
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Cursor (sessions locales)
+.cursor/
+terminals/
